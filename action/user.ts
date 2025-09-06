@@ -1,0 +1,53 @@
+"use server"
+
+import { auth } from "@/lib/auth"
+import { LoginFormData, RegisterFormData } from "@/schema"
+import { revalidatePath } from "next/cache"
+import { headers } from "next/headers"
+
+export const SignIn = async (params: LoginFormData): Promise<AuthPromise> => {
+  try {
+    const res = await auth.api.signInEmail(
+      {
+        headers: await headers(),
+        body: {
+          email: params.email,
+          password: params.password
+        }
+      }
+    )
+    // if (!res.success) {
+    //   return { success: false, message: "Identifiants incorrects" }
+    // }
+    return { success: true, message: "Connexion réussie" }
+  } catch (error) {
+    const e = error as Error
+    return { success: false, message: "Erreur de connexion" }
+  }
+
+
+}
+export const SignUp = async (params: RegisterFormData): Promise<AuthPromise> => {
+  try {
+    await auth.api.signUpEmail(
+      {
+        body: {
+          name: params.email.split("@")[0], // Utiliser l'email pour générer un nom par défaut
+          email: params.email,
+          password: params.password
+        }
+      }
+    )
+
+    return { success: true, message: "Inscription réussie" }
+  } catch (error) {
+    const e = error as Error
+    return { success: false, message: "Erreur d'inscription" }
+  }
+}
+
+
+export type AuthPromise = {
+  success: boolean
+  message: string
+}
