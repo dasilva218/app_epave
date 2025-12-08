@@ -8,10 +8,12 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 
 export default function useLoginForm() {
+  
   // États locaux pour gérer l'interface utilisateur
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
+
   const form = useForm<LoginFormData>({
     resolver: zodResolver(LoginSchema),
     defaultValues: {
@@ -20,11 +22,13 @@ export default function useLoginForm() {
     },
     mode: "onChange"
   })
+
   // Fonction pour basculer la visibilité du mot de passe
   // Améliore l'expérience utilisateur, particulièrement sur mobile
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword)
   }
+
   // Fonction de gestion de la soumission du formulaire
   // Cette fonction orchestre tout le processus de connexion
   const onSubmit = async (result: LoginFormData) => {

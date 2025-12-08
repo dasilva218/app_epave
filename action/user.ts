@@ -2,8 +2,8 @@
 
 import { auth } from "@/lib/auth"
 import { LoginFormData, RegisterFormData } from "@/schema"
-import { revalidatePath } from "next/cache"
 import { headers } from "next/headers"
+import { redirect } from "next/navigation"
 
 export const SignIn = async (params: LoginFormData): Promise<AuthPromise> => {
   try {
@@ -27,6 +27,7 @@ export const SignIn = async (params: LoginFormData): Promise<AuthPromise> => {
 
 
 }
+
 export const SignUp = async (params: RegisterFormData): Promise<AuthPromise> => {
   try {
     await auth.api.signUpEmail(
@@ -34,7 +35,7 @@ export const SignUp = async (params: RegisterFormData): Promise<AuthPromise> => 
         body: {
           name: params.email.split("@")[0], // Utiliser l'email pour générer un nom par défaut
           email: params.email,
-          password: params.password
+          password: params.password,
         }
       }
     )
@@ -44,6 +45,14 @@ export const SignUp = async (params: RegisterFormData): Promise<AuthPromise> => 
     const e = error as Error
     return { success: false, message: "Erreur d'inscription" }
   }
+}
+
+export const SignOut = async () => {
+
+  await auth.api.signOut({
+    headers: await headers()
+  })
+  redirect('/login')
 }
 
 

@@ -12,6 +12,16 @@ import { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Système de Gestion des Épaves - Mairie de Libreville',
   description: 'Initiative municipale pour le recensement et la gestion des épaves de véhicules à Libreville. Améliorer l\'environnement urbain et la qualité de vie des citoyens gabonais.',
+  keywords: [
+    'épaves', 'véhicules', 'Libreville', 'Gabon', 'environnement', 'urbanisme',
+    'municipalité', 'développement durable', 'qualité de vie'
+  ],
+  openGraph: {
+    title: 'Gestion des Épaves - Mairie de Libreville',
+    description: 'Initiative municipale pour un Libreville plus propre et plus sûr',
+    type: 'website',
+    locale: 'fr_GA',
+  }
 }
 
 export default function HomePage() {

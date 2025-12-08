@@ -10,6 +10,7 @@ export default function useRoleRedirect(config: RoleRedirectConfig = {
 }) {
   const { data: session, isPending } = useSession()
   const router = useRouter()
+  
 
   useEffect(() => {
     if (!isPending) {

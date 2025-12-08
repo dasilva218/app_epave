@@ -22,7 +22,7 @@ export const auth = betterAuth({
         }
     },
     session: {
-        expiresIn: 60 * 6, // date d'expiration de la session (7 jours)
+        expiresIn: 60 * 60 , // date d'expiration de la session (7 jours)
         updateAge: 60 * 60 * 24 // 1 jour (la date d'expiration de la session est mise à jour tous les 1 jour)
     },
     plugins: [nextCookies()],
