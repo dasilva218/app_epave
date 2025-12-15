@@ -1,36 +1,31 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
   output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "sqlite"
-  url      = env("DATABASE_URL")
 }
 
 model User {
   id            String    @id @default(cuid())
   name          String
-  email         String
+  email         String    @unique
   emailVerified Boolean
   image         String?
   role          UserRole  @default(USER)
   createdAt     DateTime
   updatedAt     DateTime
-  sessions      Session[]
   accounts      Account[]
+  sessions      Session[]
 
-  @@unique([email])
   @@map("user")
 }
 
 model Session {
   id        String   @id @default(cuid())
   expiresAt DateTime
-  token     String
+  token     String   @unique
   createdAt DateTime
   updatedAt DateTime
   ipAddress String?
@@ -38,7 +33,6 @@ model Session {
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([token])
   @@map("session")
 }
 
@@ -47,7 +41,6 @@ model Account {
   accountId             String
   providerId            String
   userId                String
-  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   accessToken           String?
   refreshToken          String?
   idToken               String?
@@ -57,6 +50,7 @@ model Account {
   password              String?
   createdAt             DateTime
   updatedAt             DateTime
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("account")
 }
@@ -73,6 +67,56 @@ model Verification {
 }
 
 enum UserRole {
-  USER // Utilisateur normal qui peut signaler des épaves
-  ADMIN // Administrateur qui gère les signalements
+  USER
+  ADMIN
 }
+
+model VehicleReport {
+  id          String @id @default(uuid())
+  vehicleType String
+  brand       String
+  model       String
+  color       String
+
+  address   String
+  latitude  Float
+  longitude Float
+
+  condition    VehicleCondition
+  reportedDate DateTime
+  reportedBy   String
+  status       ReportStatus
+  description  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum VehicleCondition {
+  epave
+  endommage
+  bon_etat
+}
+
+enum ReportStatus {
+  signale
+  en_cours
+  traite
+}
+
+// await prisma.vehicleReport.create({
+//   data: {
+//     vehicleType: "Voiture",
+//     brand: "Toyota",
+//     model: "Corolla",
+//     color: "Blanc",
+//     address: "Avenue Bouët, Quartier Louis, Libreville",
+//     latitude: 0.4162,
+//     longitude: 9.4673,
+//     condition: "epave",
+//     reportedDate: new Date("2024-01-15"),
+//     reportedBy: "Mairie de Libreville",
+//     status: "signale",
+//     description: "Véhicule abandonné depuis plusieurs mois, moteur défaillant",
+//   },
+// });

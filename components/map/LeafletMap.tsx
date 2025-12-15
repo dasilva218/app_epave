@@ -35,9 +35,7 @@ export default function LeafletMap() {
                 position={[wreck.location.coordinates.lat, wreck.location.coordinates.lng]}
                 icon={createCustomIcon(wreck.status, index)}
               >
-
                 <PopupDisplay wreck={wreck} />
-
               </Marker>
             ))
 
@@ -45,6 +43,27 @@ export default function LeafletMap() {
 
         </MapContainer>
       </div>
+
+      {/* Légende */}
+      <Card>
+        <CardContent className="p-4">
+          <h4 className="font-medium mb-3">Légende</h4>
+          <div className="flex flex-wrap gap-4">
+            <div className="flex items-center gap-2">
+              <div className="w-4 h-4 bg-red-500 rounded-full border-2 border-white shadow-sm"></div>
+              <span className="text-sm">Signalées ({wrecks.filter((w) => w.status === "signale").length})</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-4 h-4 bg-orange-500 rounded-full border-2 border-white shadow-sm"></div>
+              <span className="text-sm">En cours ({wrecks.filter((w) => w.status === "en_cours").length})</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-4 h-4 bg-green-500 rounded-full border-2 border-white shadow-sm"></div>
+              <span className="text-sm">Traitées ({wrecks.filter((w) => w.status === "traite").length})</span>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
